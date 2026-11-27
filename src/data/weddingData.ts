@@ -85,6 +85,7 @@ export const WEDDING_CONFIG = {
   googleMapsUrl: 'https://maps.google.com/?q=Pamboang+Majene+Sulawesi+Barat',
   whatsappNumber: '6281234567890',
   musicUrl: '/assets/aistudio/Bruno_Mars_-_Risk_It_All__Official_Music_Video__76e66e9b.mp3',
+  musicStartSeconds: 48.3,
 };
 
 export const WEDDING_DATA = {
@@ -98,6 +99,7 @@ export const WEDDING_DATA = {
   dateFull: `${WEDDING_CONFIG.weddingDayName}, ${WEDDING_CONFIG.weddingDateFormatted}`,
   whatsappNumber: WEDDING_CONFIG.whatsappNumber,
   audioUrl: WEDDING_CONFIG.musicUrl,
+  audioStartTime: WEDDING_CONFIG.musicStartSeconds,
 
   // Heritage illustrations & prewedding assets
   forestBackdrop: '/src/assets/images/minang_forest_backdrop_1795768403639.jpg',

@@ -206,9 +206,8 @@ export default function App() {
     <div className="min-h-screen bg-[#4A1A20] text-[#2C1B18]">
       <audio
         ref={audioRef}
-        src={WEDDING_DATA.audioUrl}
+        src={`${WEDDING_DATA.audioUrl}#t=${WEDDING_DATA.audioStartTime}`}
         autoPlay
-        loop
         playsInline
         preload="auto"
         className="hidden"
