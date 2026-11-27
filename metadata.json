@@ -1,0 +1,6 @@
+{
+  "name": "Putra & Putri — Undangan Pernikahan Adat Minang",
+  "description": "Undangan pernikahan digital 3D Motion Minang Heritage untuk Putra Setiawan & Putri Pratiwi lengkap dengan musik Minang, RSVP, galeri, countdown, dan wedding gift.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

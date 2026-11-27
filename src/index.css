@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --color-maroon: #4A1A20;
+  --color-maroon-deep: #2E0E13;
+  --color-cream: #FAF5EC;
+  --color-blush: #DFC1BA;
+  --color-gold: #C4A97E;
+  --color-gold-deep: #9D7F53;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #4A1A20;
+    color: #2C1B18;
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body {
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Woven Minang Songket diamond geometric strip matching the video side borders */
+.songket-strip-v {
+  background-color: #3D1419;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(214, 182, 128, 0.38) 0px,
+      rgba(214, 182, 128, 0.38) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(214, 182, 128, 0.38) 0px,
+      rgba(214, 182, 128, 0.38) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+}
+
+.songket-strip-h {
+  background-color: #3D1419;
+  background-image:
+    repeating-linear-gradient(
+      60deg,
+      rgba(214, 182, 128, 0.45) 0px,
+      rgba(214, 182, 128, 0.45) 1.5px,
+      transparent 1.5px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(214, 182, 128, 0.45) 0px,
+      rgba(214, 182, 128, 0.45) 1.5px,
+      transparent 1.5px,
+      transparent 9px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
