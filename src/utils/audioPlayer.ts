@@ -20,17 +20,31 @@ class WeddingMusicController {
     };
   }
 
+  private bindEvents(el: HTMLAudioElement): void {
+    el.loop = true;
+    el.volume = 0.78;
+    el.muted = false;
+    el.preload = 'auto';
+    el.addEventListener('play', () => this.notify(true));
+    el.addEventListener('playing', () => this.notify(true));
+    el.addEventListener('pause', () => this.notify(false));
+    el.addEventListener('ended', () => this.notify(false));
+  }
+
+  public attachElement(el: HTMLAudioElement | null): void {
+    if (!el || this.audio === el) return;
+    this.audio = el;
+    this.bindEvents(el);
+    if (!el.paused) {
+      this.notify(true);
+    }
+  }
+
   private ensureAudio(): HTMLAudioElement | null {
     if (typeof window === 'undefined') return null;
     if (!this.audio) {
       const el = new Audio(WEDDING_DATA.audioUrl);
-      el.loop = true;
-      el.volume = 0.75;
-      el.preload = 'auto';
-      el.addEventListener('play', () => this.notify(true));
-      el.addEventListener('playing', () => this.notify(true));
-      el.addEventListener('pause', () => this.notify(false));
-      el.addEventListener('ended', () => this.notify(false));
+      this.bindEvents(el);
       this.audio = el;
     }
     return this.audio;
@@ -40,6 +54,7 @@ class WeddingMusicController {
     const audio = this.ensureAudio();
     if (!audio) return false;
     try {
+      audio.muted = false;
       if (!audio.paused) {
         this.notify(true);
         return true;

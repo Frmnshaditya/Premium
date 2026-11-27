@@ -18,6 +18,7 @@ import { SafeImage } from './SafeImage';
 interface OpeningCoverProps {
   guestName: string;
   isMusicPlaying: boolean;
+  isUserMuted?: boolean;
   onToggleMusic: () => void;
   onOpen: () => void;
 }
@@ -25,6 +26,7 @@ interface OpeningCoverProps {
 export const OpeningCover: React.FC<OpeningCoverProps> = ({
   guestName,
   isMusicPlaying,
+  isUserMuted = false,
   onToggleMusic,
   onOpen,
 }) => {
@@ -77,7 +79,11 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
           title={isMusicPlaying ? 'Matikan Musik' : 'Putar Musik'}
           className="w-9 h-9 rounded-full border border-[#4A1A20]/25 bg-[#FAF5EC]/85 text-[#4A1A20] flex items-center justify-center shadow-xs hover:bg-[#FAF5EC] transition-colors cursor-pointer"
         >
-          {isMusicPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+          {isUserMuted ? (
+            <VolumeX className="w-4 h-4" />
+          ) : (
+            <Volume2 className={`w-4 h-4 ${!isMusicPlaying ? 'animate-pulse' : ''}`} />
+          )}
         </button>
       </motion.div>
 

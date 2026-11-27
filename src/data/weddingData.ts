@@ -84,7 +84,7 @@ export const WEDDING_CONFIG = {
   venueAddress: 'Lingk. Taduang Kel. Lalampanua, Kec. Pamboang',
   googleMapsUrl: 'https://maps.google.com/?q=Pamboang+Majene+Sulawesi+Barat',
   whatsappNumber: '6281234567890',
-  musicUrl: '/assets/aistudio/Bruno_Mars_-_Talking_To_The_Moon__Official_Lyric_Video__c19a9f4d.mp3',
+  musicUrl: '/assets/aistudio/Bruno_Mars_-_Risk_It_All__Official_Music_Video__76e66e9b.mp3',
 };
 
 export const WEDDING_DATA = {

@@ -28,20 +28,31 @@ export default function App() {
   const [isOpened, setIsOpened] = useState(false);
   const [coverCycle, setCoverCycle] = useState(0);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [isUserMuted, setIsUserMuted] = useState(false);
   const [isAutoScrolling, setIsAutoScrolling] = useState(false);
   const [guestName] = useState<string>(() => getGuestNameFromUrl());
   const scrollRafRef = useRef<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const userPausedRef = useRef(false);
 
   // Autoplay music on page open + pause automatically when user leaves the tab
   useEffect(() => {
-    const unsubscribe = weddingAudio.subscribe(setIsMusicPlaying);
+    if (audioRef.current) {
+      weddingAudio.attachElement(audioRef.current);
+    }
+    const unsubscribe = weddingAudio.subscribe((playing) => {
+      setIsMusicPlaying(playing);
+      if (playing) {
+        setIsUserMuted(false);
+      }
+    });
     let interactionListenersActive = false;
 
     const cleanupInteractionListeners = () => {
       if (!interactionListenersActive) return;
       interactionListenersActive = false;
       window.removeEventListener('pointerdown', handleFirstInteraction, true);
+      window.removeEventListener('mousedown', handleFirstInteraction, true);
       window.removeEventListener('touchstart', handleFirstInteraction, true);
       window.removeEventListener('click', handleFirstInteraction, true);
       window.removeEventListener('keydown', handleFirstInteraction, true);
@@ -54,6 +65,7 @@ export default function App() {
       }
       const started = await weddingAudio.play();
       if (started) {
+        setIsUserMuted(false);
         cleanupInteractionListeners();
       }
     };
@@ -61,9 +73,15 @@ export default function App() {
     const tryAutoPlay = async () => {
       if (document.hidden || userPausedRef.current) return;
       const started = await weddingAudio.play();
-      if (!started && !interactionListenersActive && !userPausedRef.current) {
+      if (started) {
+        setIsUserMuted(false);
+        cleanupInteractionListeners();
+        return;
+      }
+      if (!interactionListenersActive && !userPausedRef.current) {
         interactionListenersActive = true;
         window.addEventListener('pointerdown', handleFirstInteraction, { capture: true, passive: true });
+        window.addEventListener('mousedown', handleFirstInteraction, { capture: true, passive: true });
         window.addEventListener('touchstart', handleFirstInteraction, { capture: true, passive: true });
         window.addEventListener('click', handleFirstInteraction, { capture: true, passive: true });
         window.addEventListener('keydown', handleFirstInteraction, { capture: true, passive: true });
@@ -72,15 +90,25 @@ export default function App() {
 
     void tryAutoPlay();
 
+    const audioEl = audioRef.current;
+    const handleCanPlay = () => {
+      if (!weddingAudio.getIsPlaying() && !userPausedRef.current && !document.hidden) {
+        void tryAutoPlay();
+      }
+    };
+    audioEl?.addEventListener('canplaythrough', handleCanPlay, { once: true });
+
     const handleVisibilityChange = () => {
       if (document.hidden) {
         weddingAudio.pause();
+        setIsUserMuted(true);
         cleanupInteractionListeners();
       }
     };
 
     const handlePageHide = () => {
       weddingAudio.pause();
+      setIsUserMuted(true);
       cleanupInteractionListeners();
     };
 
@@ -90,6 +118,7 @@ export default function App() {
     return () => {
       unsubscribe();
       cleanupInteractionListeners();
+      audioEl?.removeEventListener('canplaythrough', handleCanPlay);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('pagehide', handlePageHide);
       weddingAudio.pause();
@@ -150,6 +179,7 @@ export default function App() {
     setIsOpened(true);
     window.scrollTo(0, 0);
     if (!userPausedRef.current) {
+      setIsUserMuted(false);
       await weddingAudio.play();
     }
   };
@@ -157,9 +187,11 @@ export default function App() {
   const handleToggleMusic = async () => {
     if (isMusicPlaying) {
       userPausedRef.current = true;
+      setIsUserMuted(true);
       weddingAudio.pause();
     } else {
       userPausedRef.current = false;
+      setIsUserMuted(false);
       await weddingAudio.play();
     }
   };
@@ -172,12 +204,22 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#4A1A20] text-[#2C1B18]">
+      <audio
+        ref={audioRef}
+        src={WEDDING_DATA.audioUrl}
+        autoPlay
+        loop
+        playsInline
+        preload="auto"
+        className="hidden"
+      />
       <AnimatePresence>
         {!isOpened && (
           <OpeningCover
             key={`cover-${coverCycle}`}
             guestName={guestName}
             isMusicPlaying={isMusicPlaying}
+            isUserMuted={isUserMuted}
             onToggleMusic={handleToggleMusic}
             onOpen={handleOpenInvitation}
           />
